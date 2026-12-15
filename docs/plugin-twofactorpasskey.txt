@@ -21,7 +21,7 @@ screenshot_img : https://raw.githubusercontent.com/brozkeff/dokuwiki-plugin-twof
 
 Use a passkey after entering your wiki password. You can register several keys on one account and use any of them to sign in.
 
-As of December 2026, the plugin is still in early development. Evaluate it carefully before using it in production.
+⚠️ Warning: ⚠️ **As of December 2026, the plugin is still in early development. Evaluate it carefully before using it in production.**
 
 ===== Requirements =====
 
@@ -29,7 +29,7 @@ As of December 2026, the plugin is still in early development. Evaluate it caref
   * HTTPS with valid certificate
   * PHP 8.4 or later in the PHP 8 series, with OpenSSL
   * [[plugin:attribute|Attribute]] and [[plugin:twofactor|Two Factor Authentication]]
-  * A wiki authentication backend that can verify the current password (e.g. authplain)
+  * A wiki authentication backend that can verify the current password (e.g. [[plugin:authplain|authplain]])
   * A browser with JavaScript and WebAuthn, and a key that supports ES256 (P-256)
 
 ===== Installation =====
@@ -40,7 +40,7 @@ Install and enable the plugins in this order using the [[plugin:extension|Extens
 
   - [[plugin:attribute|Attribute]]
   - [[plugin:twofactor|Two Factor Authentication]]
-  - Two Factor Authentication - Passkeys
+  - [[plugin:twofactorpasskey|Two Factor Authentication - Passkeys]] (this plugin)
 
 For a production installation, use the curated ''twofactorpasskey.tar.gz'' file from the [[https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/releases|GitHub release]]. It includes the reviewed runtime files from the WebAuthn library. Git checkouts and GitHub source archives are intended for development. Run ''composer install --no-dev --no-plugins --no-scripts'' in ''lib/plugins/twofactorpasskey/'' after cloning one.
 
