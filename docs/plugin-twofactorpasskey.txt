@@ -6,7 +6,7 @@ author     : Martin Malec
 email      : brozkeff-dokuwiki-twofactorpasskey.qyban@passmail.com
 type       : action
 lastupdate : 2026-12-15
-compatible : !Greebo, !Hogfather, !Igor, !Jack Jackrum, !Kaos, !Librarian, Mort+
+compatible : !Greebo, !Hogfather, !Igor, !Jack Jackrum, !Kaos, !Librarian, Mort
 depends    : attribute, twofactor
 conflicts  :
 similar    : twofactorgoogleauth
@@ -16,7 +16,7 @@ downloadurl: https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/releas
 bugtracker : https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/issues
 sourcerepo : https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/
 
-screenshot_img : https://www.dokuwiki.org/lib/exe/fetch.php?media=plugin:twofactorpasskey_plugin_example1.png
+screenshot_img : https://raw.githubusercontent.com/brozkeff/dokuwiki-plugin-twofactorpasskey/refs/heads/master/docs/twofactorpasskey_plugin_example1.png
 ----
 
 Use a passkey after entering your wiki password. You can register several keys on one account and use any of them to sign in.
