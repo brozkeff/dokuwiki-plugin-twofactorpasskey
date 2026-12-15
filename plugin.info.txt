@@ -1,0 +1,10 @@
+base   twofactorpasskey
+author Martin Malec
+date   2026-12-15
+name   Two Factor Authentication – Passkeys
+desc   WebAuthn security keys and passkeys for the twofactor plugin
+url    https://www.dokuwiki.org/plugin:twofactorpasskey
+phpmin 8.4
+phpmax 8.99
+minphp 8.4
+maxphp 8.99

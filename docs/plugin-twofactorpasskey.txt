@@ -1,0 +1,91 @@
+====== Two Factor Authentication - Passkeys Plugin ======
+
+---- plugin ----
+description: Use a passkey or a FIDO security key as a second factor after your DokuWiki password
+author     : Martin Malec
+email      : brozkeff-dokuwiki-twofactorpasskey.qyban@passmail.com
+type       : action
+lastupdate : 2026-12-15
+compatible : !Greebo, !Hogfather, !Igor, !Jack Jackrum, !Kaos, !Librarian, Mort+
+depends    : attribute, twofactor
+conflicts  :
+similar    : twofactorgoogleauth
+tags       : 2fa, two-factor, security, authentication, webauthn, passkey, fido2
+
+downloadurl: https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/releases/latest/download/twofactorpasskey.tar.gz
+bugtracker : https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/issues
+sourcerepo : https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/
+
+screenshot_img : https://www.dokuwiki.org/lib/exe/fetch.php?media=plugin:twofactorpasskey_plugin_example1.png
+----
+
+Use a passkey after entering your wiki password. You can register several keys on one account and use any of them to sign in.
+
+As of December 2026, the plugin is still in early development. Evaluate it carefully before using it in production.
+
+===== Requirements =====
+
+  * DokuWiki Mort or later. Older releases are untested and unsupported.
+  * HTTPS with valid certificate
+  * PHP 8.4 or later in the PHP 8 series, with OpenSSL
+  * [[plugin:attribute|Attribute]] and [[plugin:twofactor|Two Factor Authentication]]
+  * A wiki authentication backend that can verify the current password (e.g. authplain)
+  * A browser with JavaScript and WebAuthn, and a key that supports ES256 (P-256)
+
+===== Installation =====
+
+Set [[config:baseurl|baseurl]] to the full HTTPS URL of your wiki. If you change the hostname later, users may need to register their keys again.
+
+Install and enable the plugins in this order using the [[plugin:extension|Extension Manager]].
+
+  - [[plugin:attribute|Attribute]]
+  - [[plugin:twofactor|Two Factor Authentication]]
+  - Two Factor Authentication - Passkeys
+
+For a production installation, use the curated ''twofactorpasskey.tar.gz'' file from the [[https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/releases|GitHub release]]. It includes the reviewed runtime files from the WebAuthn library. Git checkouts and GitHub source archives are intended for development. Run ''composer install --no-dev --no-plugins --no-scripts'' in ''lib/plugins/twofactorpasskey/'' after cloning one.
+
+==== Change Log ====
+
+{{rss>https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/commits/master.atom date}}
+
+===== User Setup =====
+
+  - Open **Two-Factor Settings** in the user menu.
+  - Under **Add Two-Factor Mechanism**, choose **Passkeys** and click **Setup**.
+  - Enter your current wiki password and give the passkey a name you will recognize, such as ''Proton Pass'', ''Yubikey 5C - work'' or ''Windows Hello - laptop''.
+  - Click **Add a passkey** and follow the browser prompt.
+  - If this is your first second factor, verify it when the wiki prompts you. Check that the key appears under **Passkeys** on the settings page.
+
+To register another key, fill in both fields under **Add new passkey** and click **Add a passkey**. Choose a different device or password manager when the browser prompts you. Adding a key preserves your current two-factor verification.
+
+Keep a spare key you can use if you lose your usual device. You can also set up another provider such as [[plugin:twofactorgoogleauth|Google Authenticator]].
+
+===== User Login =====
+
+The Two Factor Authentication plugin asks for your default method first. If you usually enter a one-time code, choose **Passkeys** under **Alternative methods**, then click **Use a passkey**. To start with a passkey next time, select **Passkeys** in **Two-Factor Settings** and click **Make Default Mechanism**.
+
+===== Removal and Recovery =====
+
+Under **Passkeys**, click the name of the key you want to remove. Enter your current wiki password and click **Remove passkey**. The wiki invalidates remembered passkey logins on all devices. Your device or password manager keeps its copy of the key.
+
+If your password manager saved a key but it does not appear on the wiki, check the wiki's error message. Remove only the unused copy from the password manager before trying again. Keep your working key until you have tested its replacement.
+
+If you have a second factor set up, the wiki asks for it when you reset your password. If you lose access to every method, contact a wiki administrator. The administrator can reset all your methods on the [[plugin:twofactor#admin_page|Two Factor Authentication admin page]].
+
+===== Authenticators =====
+
+Your browser may offer a password manager, a hardware security key or a built-in authenticator such as Windows Hello or Touch ID. The plugin requests a PIN or biometric check when available and accepts touch-only U2F keys.
+
+===== Security and Storage =====
+
+The private passkey remains in the authenticator. The Attribute plugin stores credential IDs, public keys, counters, labels, user handles and authentication cookie secrets. Its files are serialized and usually compressed, not encrypted. Protect the Attribute store and its backups like other authentication data.
+
+By default Attribute uses ''data/attribute'' under DokuWiki's [[config:savedir|savedir]]. Prefer a ''savedir'' outside the web root. Alternatively, set Attribute's ''store'' option to an absolute directory outside the web root. Attribute does not migrate existing files when this option changes. During maintenance, back up and copy the complete directory, preserve its filenames and contents, change the option, and verify TOTP and passkey login before retiring the protected rollback copy.
+
+Allow access only to the PHP service account. Typical modes are ''0700'' for the directory and ''0600'' for files. If a separate maintenance account needs access, use a dedicated group with ''0750'' directories and ''0640'' files. Apply equivalent SELinux or AppArmor policy and protect backups the same way.
+
+The release includes Apache access rules. Other web servers ignore ''.htaccess'' and must deny dotfiles, Composer manifests, ''dist/'', ''vendor/'', ''_test/'' and ''tools/'' below the plugin directory. This is especially important for development checkouts because Composer dependencies can contain executable examples and tests. The curated release archive excludes those development files.
+
+===== License =====
+
+The plugin uses the [[https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/blob/master/LICENSE|European Union Public Licence 1.2]]. The release includes the MIT license notices for the WebAuthn library and Composer autoloader.

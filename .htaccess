@@ -1,0 +1,7 @@
+<FilesMatch "^\.|^composer\.(json|lock)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)(\.|dist/|vendor/|_test/|tools/) - [F]
+</IfModule>

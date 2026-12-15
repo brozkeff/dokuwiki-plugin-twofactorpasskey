@@ -1,0 +1,63 @@
+.dokuwiki .plugin_twofactorpasskey_status {
+    margin: 0;
+    color: @ini_text;
+
+    &:not(:empty) {
+        margin-top: 0.5em;
+    }
+}
+
+.dokuwiki .plugin_twofactorpasskey {
+    clear: both;
+    margin: 2em auto;
+    max-width: 38em;
+    text-align: left;
+
+    h3 {
+        margin: 1.25em 0 0.5em;
+    }
+
+    h3 + form {
+        margin-top: 0;
+    }
+
+    details {
+        border-bottom: 1px solid @ini_border;
+        padding: 0.65em 0;
+    }
+
+    summary {
+        display: list-item;
+        cursor: pointer;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+    }
+
+    form {
+        margin: 1.5em 0;
+        text-align: left;
+    }
+}
+
+.dokuwiki .plugin_twofactorpasskey,
+.dokuwiki form.provider-twofactorpasskey {
+    label {
+        display: block;
+        margin: 0.75em 0;
+    }
+
+    input[type=password], textarea[name=credential_label] {
+        display: block;
+        box-sizing: border-box;
+        margin: 0.35em 0;
+        width: 100%;
+        max-width: 30em;
+    }
+
+    textarea[name=credential_label] {
+        min-height: 2.4em;
+        height: auto;
+        resize: vertical;
+        font: inherit;
+    }
+}
