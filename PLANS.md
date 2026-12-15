@@ -14,6 +14,13 @@
 - [ ] Decide how often to review dependencies before a wider release.
 - [x] Complete the security audit and record its outcome in
   [CHANGELOG.md](CHANGELOG.md) before publishing `v0.2.0`.
+- [ ] Replace the commit feed in the
+  [DokuWiki plugin page source](docs/plugin-twofactorpasskey.txt) with entries
+  from [CHANGELOG.md](CHANGELOG.md). Check whether the page can embed the
+  Markdown directly. If it cannot, check whether dokuwiki.org's RSS renderer
+  can display a structured Atom feed of release entries. If it can, add a
+  script to regenerate the feed on releases and changelog updates and embed
+  it on the plugin page.
 
 ## GitHub Actions
 
