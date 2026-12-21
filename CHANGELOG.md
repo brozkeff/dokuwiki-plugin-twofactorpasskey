@@ -4,6 +4,18 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The plugin uses [Semantic Versioning](https://semver.org/) for GitHub release
 tags. DokuWiki Extension Manager uses the release date to detect updates.
 
+## [0.2.1] - 2026-12-21
+
+### Changed
+
+- Change the plugin license from EUPL-1.2 to GNU GPL version 2 only
+  (GPL-2.0-only) to align with DokuWiki's licensing requirements.
+- Update Composer metadata, documentation and the release SBOM
+  and license review accordingly.
+
+Version 0.2.0 remains available under its original EUPL-1.2 license.
+This release contains no functional changes and requires no migration.
+
 ## [0.2.0] - 2026-12-15
 
 First public release, covering development through the internal 0.1.4
@@ -55,4 +67,5 @@ milestone and the pre-release security hardening.
 - Normalize archive ownership to numeric 0:0, with 0644 files and 0755
   directories. Reject unsafe ownership or modes during verification.
 
+[0.2.1]: https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/releases/tag/v0.2.1
 [0.2.0]: https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/releases/tag/v0.2.0

@@ -86,7 +86,7 @@ excludes them.
 
 ## License
 
-Copyright 2026 Martin "brozkeff" Malec. [EUPL-1.2](LICENSE).
+Copyright 2026 Martin "brozkeff" Malec. [GNU General Public License version 2 only (GPL-2.0-only)](LICENSE).
 The release includes MIT notices for lbuchs/WebAuthn and the Composer loader.
 
 [Development and release guide](https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/blob/master/DEVELOPMENT.md)

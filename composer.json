@@ -1,7 +1,7 @@
 {
     "name": "brozkeff/dokuwiki-plugin-twofactorpasskey",
     "description": "Passkey second factor for DokuWiki",
-    "license": "EUPL-1.2",
+    "license": "GPL-2.0-only",
     "require": {
         "php": "^8.4",
         "ext-openssl": "*",

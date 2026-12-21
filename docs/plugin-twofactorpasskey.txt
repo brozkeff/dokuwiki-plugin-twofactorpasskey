@@ -5,7 +5,7 @@ description: Use a passkey or a FIDO security key as a second factor after your 
 author     : Martin Malec
 email      : brozkeff-dokuwiki-twofactorpasskey.qyban@passmail.com
 type       : action
-lastupdate : 2026-12-15
+lastupdate : 2026-12-21
 compatible : !Greebo, !Hogfather, !Igor, !Jack Jackrum, !Kaos, !Librarian, Mort
 depends    : attribute, twofactor
 conflicts  :
@@ -88,4 +88,4 @@ The release includes Apache access rules. Other web servers ignore ''.htaccess''
 
 ===== License =====
 
-The plugin uses the [[https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/blob/master/LICENSE|European Union Public Licence 1.2]]. The release includes the MIT license notices for the WebAuthn library and Composer autoloader.
+The plugin uses the [[https://github.com/brozkeff/dokuwiki-plugin-twofactorpasskey/blob/master/LICENSE|GNU General Public License version 2 only (GPL-2.0-only)]]. The release includes the MIT license notices for the WebAuthn library and Composer autoloader.

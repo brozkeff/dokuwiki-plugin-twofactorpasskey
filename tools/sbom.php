@@ -54,7 +54,7 @@ $edges = [[
 $report = ["License review for twofactorpasskey $version", ''];
 // Each approval covers one reviewed upstream license notice. Changes require human review.
 $approved = [
-    'LICENSE' => ['EUPL-1.2', '6fc9e709ccbfe0d77fbffa2427a983282be2eb88e47b1cdb49f21a83b4d1e665'],
+    'LICENSE' => ['GPL-2.0-only', 'edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6'],
     'vendor/composer/LICENSE' => ['MIT', '7855ac293067aebe7e51afdd23b9dea54b8be24187dbecc9b9142581c37f596c'],
     'vendor/lbuchs/webauthn/LICENSE' => ['MIT', '2b0936c64a2f78bae10ac2f88361cd7e638fe5f3364ea5e9e633f6945bfd5ecc'],
 ];
@@ -97,7 +97,7 @@ foreach ($notices as $path => $license) {
     }
     $report[] = "$path ($license) — reviewed, retain this notice.";
 }
-$report[] = 'MIT components may be bundled with the EUPL-1.2 plugin with their notices intact.';
+$report[] = 'MIT components may be bundled with the GPL-2.0-only plugin with their notices intact.';
 $report[] = 'The following runtime prerequisites are installed separately. No redistribution review is implied.';
 
 $loader = $packageEntry('Composer', 'Composer loader', $argv[1] ?? 'NOASSERTION', 'MIT', 'https://getcomposer.org/');
